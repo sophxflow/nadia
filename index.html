@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NADIA — IZZY JONES COACHING</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&family=Barlow+Condensed:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060606;--card:#0D0D0D;--card2:#111;
+  --border:#1C1C1C;--text:#F0EDE8;--sub:#4A4844;
+  --white:#F0EDE8;--chalk:#D4D0C8;--iron:#888880;
+  --red:#C81818;--dim:#080808;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Barlow Condensed',sans-serif;overflow-x:hidden;min-height:100vh}
+
+/* LOADER — total on the bar */
+#loader{position:fixed;inset:0;z-index:9999;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s}
+#loader.out{opacity:0;pointer-events:none}
+.ld-plates{display:flex;gap:6px;align-items:center;margin-bottom:16px}
+.ld-plate{height:60px;background:var(--iron);border:2px solid #333}
+.ld-plate.big{width:12px;height:70px;background:#888}
+.ld-plate.med{width:10px;height:55px;background:#666}
+.ld-plate.small{width:8px;height:40px;background:#444}
+.ld-bar-rod{width:80px;height:4px;background:var(--iron)}
+.ld-total{font-family:'Bebas Neue',sans-serif;font-size:72px;color:var(--white);letter-spacing:4px;line-height:1;text-align:center}
+.ld-total span{font-size:24px;color:var(--iron);vertical-align:middle}
+.ld-name{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:6px;color:var(--sub);text-align:center;margin-top:4px}
+.ld-bar-wrap{width:200px;height:3px;background:#1A1A1A;margin-top:20px}
+.ld-bar{height:100%;width:0;background:var(--red);animation:ldBar 1.8s ease .2s forwards}
+@keyframes ldBar{to{width:100%}}
+.ld-pct{font-family:'Space Mono',monospace;font-size:10px;color:var(--sub);letter-spacing:3px;margin-top:6px;text-align:center}
+
+header{background:var(--bg);border-bottom:4px solid var(--white)}
+.h-top{padding:8px 16px;display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--sub);border-bottom:1px solid var(--border)}
+.h-live{color:var(--chalk)}
+.hero-block{padding:22px 16px}
+.meet-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--iron);color:var(--iron);font-family:'Space Mono',monospace;font-size:8px;letter-spacing:4px;padding:5px 14px;margin-bottom:12px}
+.hero-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(62px,19vw,96px);line-height:.82;letter-spacing:4px;color:var(--white)}
+.hero-sub{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:4px;color:var(--sub);margin-top:8px}
+.hero-class{font-size:14px;font-weight:900;letter-spacing:2px;color:var(--chalk);margin-top:4px}
+
+/* TOTAL BOARD */
+.total-board{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border-top:1px solid var(--border)}
+.tb{background:var(--card);padding:14px 8px;text-align:center;border-top:2px solid var(--white)}
+.tb:nth-child(4){border-color:var(--red)}
+.tb-n{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--white);letter-spacing:2px}
+.tb:nth-child(4) .tb-n{color:var(--red)}
+.tb-l{font-family:'Space Mono',monospace;font-size:7px;letter-spacing:2px;color:var(--sub);margin-top:3px}
+.meet-strip{padding:10px 16px;background:var(--red);display:flex;justify-content:space-between}
+.ms-label{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:3px;color:rgba(255,255,255,.5)}
+.ms-val{font-family:'Bebas Neue',sans-serif;font-size:18px;color:#fff;letter-spacing:3px}
+
+.tabs{display:flex;overflow-x:auto;background:#000;border-bottom:2px solid var(--border);position:sticky;top:0;z-index:100}
+.tab{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--sub);padding:12px 16px;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-2px;cursor:pointer;transition:color .2s}
+.tab.on{color:var(--white);border-color:var(--white)}
+.tab-panel{display:none;padding:16px;animation:fi .3s ease forwards}
+.tab-panel.on{display:block}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);margin-bottom:14px}
+.sc{background:var(--card);padding:13px 6px;text-align:center;border-top:1px solid var(--white)}
+.sc-n{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--white)}
+.sc-l{font-family:'Space Mono',monospace;font-size:7px;letter-spacing:2px;color:var(--sub);margin-top:2px}
+.coach-note{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--white);padding:14px;margin-bottom:14px}
+.cn-lbl{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:4px;color:var(--iron);margin-bottom:8px}
+.cn-text{font-size:14px;color:var(--sub);line-height:1.75}
+.cn-text strong{color:var(--text)}
+.lift-block{background:var(--card);border:1px solid var(--border);border-top:2px solid var(--white);margin-bottom:8px}
+.lb-h{background:var(--card2);padding:12px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.lb-name{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:3px}
+.lb-pct{font-family:'Space Mono',monospace;font-size:9px;color:var(--iron)}
+.lb-badge{background:var(--white);color:var(--bg);font-family:'Space Mono',monospace;font-size:7px;letter-spacing:2px;padding:3px 8px;font-weight:700}
+.set-row{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--dim);font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.set-row:last-child{border-bottom:none}
+.set-load{font-family:'Space Mono',monospace;font-size:13px;color:var(--chalk)}
+.set-badge{background:var(--red);color:#fff;font-family:'Space Mono',monospace;font-size:7px;letter-spacing:1px;padding:2px 6px}
+
+.macro-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);margin-bottom:14px}
+.mc{background:var(--card);padding:12px 6px;text-align:center;border-top:1px solid var(--white)}
+.mc-n{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--white)}
+.mc-l{font-family:'Space Mono',monospace;font-size:7px;letter-spacing:2px;color:var(--sub);margin-top:2px}
+.recipe{background:var(--card);border:1px solid var(--border);border-top:2px solid var(--white);margin-bottom:12px}
+.rh{padding:14px;border-bottom:1px solid var(--border);background:var(--card2)}
+.rh-name{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;color:var(--chalk)}
+.rh-macros{display:flex;gap:12px;margin-top:8px}
+.rm-n{font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--white)}
+.rm-l{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:2px;color:var(--sub)}
+.rb{padding:14px;font-size:12px;color:var(--sub);line-height:1.75}
+.ri{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--dim);color:var(--text)}
+.ci-block{margin-bottom:16px}
+.ci-lbl{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--sub);display:flex;justify-content:space-between;margin-bottom:8px}
+.ci-score{color:var(--white)}
+.ci-slider{width:100%;appearance:none;height:3px;background:var(--dim);outline:none}
+.ci-slider::-webkit-slider-thumb{appearance:none;width:14px;height:14px;background:var(--white);border-radius:50%;cursor:pointer}
+.ci-area{width:100%;background:var(--card2);border:1px solid var(--border);color:var(--text);font-family:'Barlow Condensed',sans-serif;font-size:14px;padding:12px;resize:none;outline:none;min-height:80px}
+.btn-sub{width:100%;background:var(--white);color:var(--bg);font-family:'Space Mono',monospace;font-size:10px;letter-spacing:4px;padding:16px;border:none;cursor:pointer;margin-top:14px;font-weight:700}
+</style>
+</head>
+<body>
+<div id="loader">
+  <div class="ld-plates">
+    <div class="ld-plate big"></div><div class="ld-plate med"></div><div class="ld-plate small"></div>
+    <div class="ld-bar-rod"></div>
+    <div class="ld-plate small"></div><div class="ld-plate med"></div><div class="ld-plate big"></div>
+  </div>
+  <div class="ld-total">465<span>kg</span></div>
+  <div class="ld-name">NADIA · TOTAL</div>
+  <div class="ld-bar-wrap"><div class="ld-bar"></div></div>
+  <div class="ld-pct" id="ldPct">0%</div>
+</div>
+<header>
+  <div class="h-top"><div class="h-live">IZZY JONES COACHING</div><div>POWERLIFTING · WEEK 10</div></div>
+  <div class="hero-block">
+    <div class="meet-badge">POWERLIFTING · MEET PREP · 59KG CLASS</div>
+    <div class="hero-name">NADIA</div>
+    <div class="hero-sub">BIRMINGHAM · POWERLIFTING · PHASE 03 · PEAK</div>
+    <div class="hero-class">4 Days · Squat / Bench / Deadlift · Week 10 of 12</div>
+  </div>
+  <div class="total-board">
+    <div class="tb"><div class="tb-n">155kg</div><div class="tb-l">SQUAT</div></div>
+    <div class="tb"><div class="tb-n">82.5kg</div><div class="tb-l">BENCH</div></div>
+    <div class="tb"><div class="tb-n">185kg</div><div class="tb-l">DEADLIFT</div></div>
+    <div class="tb"><div class="tb-n">422.5kg</div><div class="tb-l">TOTAL</div></div>
+  </div>
+  <div class="meet-strip">
+    <div class="ms-label">MEET DATE</div>
+    <div class="ms-val">SHEFFIELD · 8 MAR · 2 WKS</div>
+  </div>
+</header>
+<div class="tabs">
+  <div class="tab on" onclick="sw(this,'home')">home</div>
+  <div class="tab" onclick="sw(this,'training')">session</div>
+  <div class="tab" onclick="sw(this,'nutrition')">fuel</div>
+  <div class="tab" onclick="sw(this,'recipes')">recipes</div>
+  <div class="tab" onclick="sw(this,'checkin')">check-in</div>
+</div>
+<div id="home" class="tab-panel on">
+  <div class="stat-row">
+    <div class="sc"><div class="sc-n">422.5</div><div class="sc-l">TOTAL KG</div></div>
+    <div class="sc"><div class="sc-n">10</div><div class="sc-l">WKS IN</div></div>
+    <div class="sc"><div class="sc-n">+22.5kg</div><div class="sc-l">TOTAL GAIN</div></div>
+    <div class="sc"><div class="sc-n">2</div><div class="sc-l">WKS LEFT</div></div>
+  </div>
+  <div class="coach-note">
+    <div class="cn-lbl">THIS WEEK</div>
+    <div class="cn-text">Nadia — <strong>openers are set.</strong> Squat 140, bench 75, deadlift 172.5. This week's sessions are submaximal — 85% max. Do not push past the programme. You want to walk into Sheffield feeling sharp, not drained. Two weeks out is not the time to test limits.</div>
+  </div>
+</div>
+<div id="training" class="tab-panel">
+  <div class="lift-block">
+    <div class="lb-h"><div><div class="lb-name">TUESDAY — SQUAT</div><div class="lb-pct">85% training max · no misses today</div></div><div class="lb-badge">TODAY</div></div>
+    <div class="set-row"><span>Warm-Up Sets</span><div class="set-load">60 / 80 / 100 / 120kg</div></div>
+    <div class="set-row"><span>Working Sets</span><div><div class="set-load">132.5kg × 2</div><div class="set-badge">×3 SETS</div></div></div>
+    <div class="set-row"><span>Pause Squat</span><div class="set-load">110kg × 3 × 2</div></div>
+    <div class="set-row"><span>Belt-Off SSB</span><div class="set-load">80kg × 4 × 3</div></div>
+  </div>
+</div>
+<div id="nutrition" class="tab-panel">
+  <div class="macro-row">
+    <div class="mc"><div class="mc-n">2,200</div><div class="mc-l">CALORIES</div></div>
+    <div class="mc"><div class="mc-n">170g</div><div class="mc-l">PROTEIN</div></div>
+    <div class="mc"><div class="mc-n">220g</div><div class="mc-l">CARBS</div></div>
+    <div class="mc"><div class="mc-n">72g</div><div class="mc-l">FAT</div></div>
+  </div>
+  <div style="background:var(--card);border:1px solid var(--border);border-left:3px solid var(--red);padding:14px;font-size:13px;color:var(--sub);line-height:1.7"><strong style="color:var(--text);display:block;margin-bottom:4px">Meet week water cut note</strong>Weigh-ins are Friday morning. Meet day is Saturday. Full water cut protocol sent separately week 12. Do not change anything this week — stay on current macros, stay on current sodium.</div>
+</div>
+<div id="recipes" class="tab-panel">
+  <div class="recipe">
+    <div class="rh">
+      <div class="rh-name">PRE-SESSION BEEF RICE BOWL</div>
+      <div style="font-family:'Space Mono',monospace;font-size:8px;color:var(--sub);margin-top:4px;letter-spacing:2px">2HRS BEFORE · 620 KCAL</div>
+      <div class="rh-macros"><div><div class="rm-n">58g</div><div class="rm-l">Protein</div></div><div><div class="rm-n">68g</div><div class="rm-l">Carbs</div></div><div><div class="rm-n">16g</div><div class="rm-l">Fat</div></div></div>
+    </div>
+    <div class="rb">
+      <div class="ri"><span>Lean beef mince (90%)</span><span style="color:var(--sub)">220g</span></div>
+      <div class="ri"><span>White rice (cooked)</span><span style="color:var(--sub)">240g</span></div>
+      <div class="ri"><span>Onion, garlic, Worcestershire</span><span style="color:var(--sub)">½, 2 cloves, 1 tbsp</span></div>
+      <div style="margin-top:10px">Two hours before your squat session. White rice over brown — digests faster. Lean mince over fatty cuts — no gut lag under a bar. Simple and reliable. You have eaten this before every heavy session for four weeks now. Do not change it.</div>
+    </div>
+  </div>
+</div>
+<div id="checkin" class="tab-panel">
+  <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:4px;margin-bottom:4px">WEEK 10 CHECK-IN</div>
+  <div style="font-family:'Space Mono',monospace;font-size:8px;letter-spacing:3px;color:var(--sub);margin-bottom:22px">READ EVERY WEEK</div>
+  <div class="ci-block"><div class="ci-lbl">Bar speed / feel <span class="ci-score" id="n1">9</span></div><input type="range" class="ci-slider" min="1" max="10" value="9" oninput="document.getElementById('n1').textContent=this.value"></div>
+  <div class="ci-block"><div class="ci-lbl">Energy & recovery <span class="ci-score" id="n2">8</span></div><input type="range" class="ci-slider" min="1" max="10" value="8" oninput="document.getElementById('n2').textContent=this.value"></div>
+  <div class="ci-block"><div class="ci-lbl">Bodyweight / water <span class="ci-score" id="n3">7</span></div><input type="range" class="ci-slider" min="1" max="10" value="7" oninput="document.getElementById('n3').textContent=this.value"></div>
+  <textarea class="ci-area" style="margin-top:10px" placeholder="Tell Izzy how the week felt — bar speed, energy, anything at all before the meet..."></textarea>
+  <button class="btn-sub">Submit Check-in</button>
+</div>
+<script>
+let p=0;const pe=document.getElementById('ldPct');
+const iv=setInterval(()=>{p+=Math.random()*12+5;if(p>=100){p=100;clearInterval(iv);setTimeout(()=>document.getElementById('loader').classList.add('out'),400);}pe.textContent=Math.floor(p)+'%';},100);
+function sw(el,id){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('on'));el.classList.add('on');document.getElementById(id).classList.add('on');}
+</script>
+</body>
+</html>
